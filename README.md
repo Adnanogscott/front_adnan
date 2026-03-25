@@ -1,0 +1,152 @@
+# HealthCare+ Frontend v2.0
+
+## Quick Start (Windows)
+
+### Terminal 1 — Backend
+```bash
+cd healthcare-backend
+npm install
+npm start
+```
+
+Runs on:  
+http://localhost:5000
+
+---
+
+### Terminal 2 — Frontend
+```bash
+cd healthcare-frontend
+npm install
+npm start
+```
+
+Opens:  
+http://localhost:3000
+
+---
+
+# Full File Structure
+
+```
+healthcare-frontend/
+├── .env                              ← API URL
+├── package.json                      ← React + Recharts + Router
+├── public/
+│   └── index.html                    ← Loads Google Fonts (Syne + DM Sans)
+│
+└── src/
+    ├── index.js                      ← App entry point
+    ├── index.css                     ← Complete design system (colors, buttons, cards)
+    ├── App.js                        ← ALL routes + role guards
+    │
+    ├── api/                          ← Every backend call
+    │   ├── client.js                 ← Base fetch with auto Bearer token
+    │   ├── auth.js                   ← login, register, logout, profile
+    │   ├── doctors.js                ← search, getDoctorById, dashboard
+    │   ├── appointments.js           ← create, get, update, cancel
+    │   ├── prescriptions.js          ← create, get mine, get by patient
+    │   ├── patients.js               ← profile, update, dashboard, all patients
+    │   └── admin.js                  ← analytics, users, manage, delete
+    │
+    ├── context/
+    │   └── AuthContext.js            ← Global login state + refreshUser
+    │
+    ├── components/
+    │   ├── Sidebar.js + .css         ← Role-aware collapsible sidebar
+    │   ├── StatCard.js + .css        ← KPI stat cards
+    │   ├── DoctorCard.js + .css      ← Doctor listing card
+    │   └── BookingModal.js + .css    ← Appointment booking popup with time grid
+    │
+    └── pages/
+        ├── HomePage.js + .css        ← Public landing page
+        ├── LoginPage.js              ← Login with role redirect
+        ├── RegisterPage.js           ← 3-step registration wizard
+        ├── AuthPages.css             ← Shared auth styles
+        │
+        ├── patient/
+        │   ├── PatientDashboard.js   ← Appointments, prescriptions, quick actions
+        │   ├── DoctorsPage.js        ← Search/filter + book
+        │   ├── AppointmentsPage.js   ← View + cancel appointments
+        │   ├── PrescriptionsPage.js  ← Expandable rx list
+        │   ├── ProfilePage.js        ← Edit profile + blood group
+        │   ├── HealthMetricsPage.js  ← BMI/BP/HR charts + log form (Recharts)
+        │   ├── LabResultsPage.js     ← Test results with reference ranges
+        │   ├── MedicationsPage.js    ← Schedule + supply tracker + reminders
+        │   └── MedicalImagesPage.js  ← Upload + gallery + detail modal
+        │
+        ├── doctor/
+        │   ├── DoctorDashboard.js     ← Today + upcoming appointments
+        │   ├── DoctorAppointments.js  ← Confirm/Complete/Decline with notes
+        │   ├── DoctorPatients.js      ← Patient list + record viewer modal
+        │   ├── DoctorPrescriptions.js ← Create multi-medication prescriptions
+        │   └── DoctorProfile.js       ← Edit professional profile
+        │
+        └── admin/
+            ├── AdminDashboard.js     ← KPIs + pie chart + bar chart (Recharts)
+            └── AdminUsers.js         ← Role filter + activate/deactivate/delete
+```
+
+---
+
+# User Stories Coverage
+
+| Story | Page | Status |
+|------|------|--------|
+| Patient login/register | LoginPage, RegisterPage | ✅ Full backend |
+| Doctor login with role | LoginPage → /doctor/* | ✅ Full backend |
+| Admin manage users | AdminUsers | ✅ Full backend |
+| Patient update profile | ProfilePage | ✅ Full backend |
+| Patient book appointments | DoctorsPage + BookingModal | ✅ Full backend |
+| Patient view/cancel appointments | AppointmentsPage | ✅ Full backend |
+| Doctor view patient records | DoctorPatients | ✅ Full backend |
+| Doctor create prescriptions | DoctorPrescriptions | ✅ Full backend |
+| Patient view prescriptions | PrescriptionsPage | ✅ Full backend |
+| Admin view analytics | AdminDashboard | ✅ Full backend |
+| Patient health monitoring | HealthMetricsPage | ✅ Charts (local state, backend stub) |
+| Patient lab results | LabResultsPage | ✅ UI ready (backend stub) |
+| Patient medications/reminders | MedicationsPage | ✅ UI ready (backend stub) |
+| Patient medical images | MedicalImagesPage | ✅ Upload UI + gallery |
+| Doctor appointments management | DoctorAppointments | ✅ Full backend |
+
+---
+
+# Role-Based Navigation
+
+| Role | Auto Redirect | Can Access |
+|-----|---------------|-----------|
+| Patient | `/patient/dashboard` | All `/patient/*` pages |
+| Doctor | `/doctor/dashboard` | All `/doctor/*` pages |
+| Admin | `/admin/dashboard` | All `/admin/*` pages |
+
+If a user tries to open another role's route, the system automatically redirects them.
+
+---
+
+# Troubleshooting
+
+### Cannot connect to API
+Check if backend is running:
+
+```bash
+curl http://localhost:5000/health
+```
+
+### 401 Unauthorized
+Token expired. Log out and log in again.
+
+### Blank screen after login
+Open browser console:
+
+```
+F12 → Console
+```
+
+Check for errors.
+
+### npm install fails
+Make sure Node.js 18+ is installed:
+
+```bash
+node --version
+```
